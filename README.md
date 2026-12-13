@@ -10,6 +10,8 @@ A sanitized, modular Python interface and FastAPI schema package extracted from 
 
 Watch the 4:3 Ligne-Claire architecture walkthrough in [explainer_demo.mp4](explainer_demo.mp4).
 
+<p align="center"><a href="explainer_demo.mp4"><img src="explainer_preview.gif" alt="Watch 4:3 Architecture Explainer (click for full MP4 with audio)" width="85%" /></a></p>
+
 ![3-Stage Council Pipeline](architecture_diagram.svg)
 
 ## How the 3-Stage Council Works
@@ -34,6 +36,7 @@ Watch the 4:3 Ligne-Claire architecture walkthrough in [explainer_demo.mp4](expl
 | [consensus_metrics.svg](consensus_metrics.svg) | Pure SVG Stage 2 anonymization and mean rank scoring diagram |
 | [header.jpg](header.jpg) | LLM Council header illustration |
 | [explainer_demo.mp4](explainer_demo.mp4) | 4:3 (`1280x960` @ 30 fps) Ligne-Claire architecture explainer video |
+| [explainer_preview.gif](explainer_preview.gif) | Animated 4:3 (`640x480`) README preview of the architecture explainer |
 
 ## FastAPI Endpoints & SSE Stream
 
