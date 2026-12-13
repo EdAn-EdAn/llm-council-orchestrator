@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420">
+  <rect width="1200" height="420" fill="#FBF7EE"/>
+  <rect x="16" y="16" width="1168" height="388" rx="14" fill="none" stroke="#18181B" stroke-width="3"/>
+
+  <text x="600" y="56" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="800" fill="#18181B" text-anchor="middle">Stage 2 Anonymization &amp; Aggregate Ranking Mechanics</text>
+
+  <!-- Left Card: Anonymization Map -->
+  <rect x="48" y="88" width="524" height="284" rx="12" fill="#18181B"/>
+  <rect x="42" y="82" width="524" height="284" rx="12" fill="#FFFFFF" stroke="#18181B" stroke-width="2.5"/>
+  <text x="304" y="116" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="800" fill="#18181B" text-anchor="middle">1. Blind Label Mapping (label_to_model)</text>
+
+  <rect x="70" y="138" width="140" height="38" rx="6" fill="#FEF3C7" stroke="#18181B" stroke-width="2"/>
+  <text x="140" y="162" font-family="monospace" font-size="13" font-weight="700" fill="#18181B" text-anchor="middle">Response A</text>
+  <line x1="214" y1="157" x2="274" y2="157" stroke="#18181B" stroke-width="2.5"/>
+  <rect x="280" y="138" width="256" height="38" rx="6" fill="#F4F4F5" stroke="#18181B" stroke-width="2"/>
+  <text x="408" y="162" font-family="monospace" font-size="13" fill="#18181B" text-anchor="middle">openai/gpt-5.1</text>
+
+  <rect x="70" y="190" width="140" height="38" rx="6" fill="#DBEAFE" stroke="#18181B" stroke-width="2"/>
+  <text x="140" y="214" font-family="monospace" font-size="13" font-weight="700" fill="#18181B" text-anchor="middle">Response B</text>
+  <line x1="214" y1="209" x2="274" y2="209" stroke="#18181B" stroke-width="2.5"/>
+  <rect x="280" y="190" width="256" height="38" rx="6" fill="#F4F4F5" stroke="#18181B" stroke-width="2"/>
+  <text x="408" y="214" font-family="monospace" font-size="13" fill="#18181B" text-anchor="middle">google/gemini-3-pro-preview</text>
+
+  <rect x="70" y="242" width="140" height="38" rx="6" fill="#FCE7F3" stroke="#18181B" stroke-width="2"/>
+  <text x="140" y="266" font-family="monospace" font-size="13" font-weight="700" fill="#18181B" text-anchor="middle">Response C</text>
+  <line x1="214" y1="261" x2="274" y2="261" stroke="#18181B" stroke-width="2.5"/>
+  <rect x="280" y="242" width="256" height="38" rx="6" fill="#F4F4F5" stroke="#18181B" stroke-width="2"/>
+  <text x="408" y="266" font-family="monospace" font-size="13" fill="#18181B" text-anchor="middle">anthropic/claude-sonnet-4.5</text>
+
+  <rect x="70" y="294" width="140" height="38" rx="6" fill="#DCFCE7" stroke="#18181B" stroke-width="2"/>
+  <text x="140" y="318" font-family="monospace" font-size="13" font-weight="700" fill="#18181B" text-anchor="middle">Response D</text>
+  <line x1="214" y1="313" x2="274" y2="313" stroke="#18181B" stroke-width="2.5"/>
+  <rect x="280" y="294" width="256" height="38" rx="6" fill="#F4F4F5" stroke="#18181B" stroke-width="2"/>
+  <text x="408" y="318" font-family="monospace" font-size="13" fill="#18181B" text-anchor="middle">x-ai/grok-4</text>
+
+  <!-- Right Card: Aggregate Formula & Parser -->
+  <rect x="634" y="88" width="524" height="284" rx="12" fill="#18181B"/>
+  <rect x="628" y="82" width="524" height="284" rx="12" fill="#FFFFFF" stroke="#18181B" stroke-width="2.5"/>
+  <text x="890" y="116" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="800" fill="#18181B" text-anchor="middle">2. Regex Parser &amp; Mean Rank Scoring</text>
+
+  <rect x="656" y="138" width="468" height="86" rx="8" fill="#F4F4F5" stroke="#18181B" stroke-width="2"/>
+  <text x="676" y="164" font-family="monospace" font-size="13" font-weight="700" fill="#18181B">parse_ranking_from_text(ranking_text)</text>
+  <text x="676" y="188" font-family="Inter, Segoe UI, sans-serif" font-size="13" fill="#3F3F46">Extracts numbered list after "FINAL RANKING:"</text>
+  <text x="676" y="208" font-family="monospace" font-size="12" fill="#52525B">regex: \d+\.\s*Response [A-Z] (with fallback)</text>
+
+  <rect x="656" y="242" width="468" height="96" rx="8" fill="#DCFCE7" stroke="#18181B" stroke-width="2"/>
+  <text x="676" y="268" font-family="monospace" font-size="13" font-weight="700" fill="#18181B">calculate_aggregate_rankings()</text>
+  <text x="676" y="294" font-family="Inter, Segoe UI, sans-serif" font-size="13" fill="#18181B">average_rank = sum(positions) / len(positions)</text>
+  <text x="676" y="318" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#18181B">Sorted ascending: 1.00 = unanimous top peer rank</text>
+</svg>
