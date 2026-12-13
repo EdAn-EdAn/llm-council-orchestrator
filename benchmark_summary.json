@@ -1,0 +1,50 @@
+{
+  "project": "llm-council-orchestrator",
+  "source_architecture": "3-stage multi-LLM council via OpenRouter",
+  "council_configuration": {
+    "council_models": [
+      "openai/gpt-5.1",
+      "google/gemini-3-pro-preview",
+      "anthropic/claude-sonnet-4.5",
+      "x-ai/grok-4"
+    ],
+    "chairman_model": "google/gemini-3-pro-preview",
+    "title_model": "google/gemini-2.5-flash",
+    "default_timeout_seconds": 120.0,
+    "title_timeout_seconds": 30.0
+  },
+  "pipeline_stages": [
+    {
+      "stage": 1,
+      "name": "First Opinions",
+      "execution": "asyncio.gather parallel fan-out across 4 council models",
+      "output": "List[{model, response}]"
+    },
+    {
+      "stage": 2,
+      "name": "Anonymized Peer Review",
+      "execution": "Responses mapped to Response A..D; all council models rank peers",
+      "output": "Tuple[List[{model, ranking, parsed_ranking}], label_to_model]"
+    },
+    {
+      "stage": 3,
+      "name": "Chairman Synthesis",
+      "execution": "Chairman consumes Stage 1 responses + Stage 2 peer rankings",
+      "output": "{model, response}"
+    }
+  ],
+  "api_surface": {
+    "endpoints": 6,
+    "sse_event_types": [
+      "stage1_start",
+      "stage1_complete",
+      "stage2_start",
+      "stage2_complete",
+      "stage3_start",
+      "stage3_complete",
+      "title_complete",
+      "complete",
+      "error"
+    ]
+  }
+}
