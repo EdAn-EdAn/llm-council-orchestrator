@@ -1,0 +1,20 @@
+# Secrets & environment
+.env
+.env.*
+*API*keys*
+*.pem
+*.key
+
+# Python & caches
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Data & artifacts
+data/
+*.pth
+*.pt
+*.keras
+*.safetensors
+*.pkl
