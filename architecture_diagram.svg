@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540">
+  <rect width="1200" height="540" fill="#FBF7EE"/>
+  <rect x="16" y="16" width="1168" height="508" rx="14" fill="none" stroke="#18181B" stroke-width="3"/>
+
+  <text x="600" y="58" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="800" fill="#18181B" text-anchor="middle">3-Stage Council Pipeline &amp; FastAPI SSE Architecture</text>
+
+  <!-- User Query -->
+  <rect x="48" y="114" width="180" height="86" rx="10" fill="#18181B"/>
+  <rect x="42" y="108" width="180" height="86" rx="10" fill="#FFFFFF" stroke="#18181B" stroke-width="2.5"/>
+  <text x="132" y="142" font-family="Inter, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#18181B" text-anchor="middle">User Query</text>
+  <text x="132" y="166" font-family="monospace" font-size="12" fill="#52525B" text-anchor="middle">POST /message/stream</text>
+
+  <!-- Arrow 1 -->
+  <line x1="224" y1="151" x2="278" y2="151" stroke="#18181B" stroke-width="3"/>
+  <polygon points="278,144 292,151 278,158" fill="#18181B"/>
+
+  <!-- Stage 1 -->
+  <rect x="300" y="96" width="246" height="250" rx="12" fill="#18181B"/>
+  <rect x="294" y="90" width="246" height="250" rx="12" fill="#FEF3C7" stroke="#18181B" stroke-width="2.5"/>
+  <text x="417" y="122" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="800" fill="#18181B" text-anchor="middle">Stage 1: First Opinions</text>
+  <text x="417" y="144" font-family="monospace" font-size="11.5" fill="#3F3F46" text-anchor="middle">query_models_parallel()</text>
+
+  <rect x="316" y="162" width="202" height="32" rx="6" fill="#FFFFFF" stroke="#18181B" stroke-width="2"/>
+  <text x="417" y="183" font-family="monospace" font-size="12" fill="#18181B" text-anchor="middle">openai/gpt-5.1</text>
+
+  <rect x="316" y="204" width="202" height="32" rx="6" fill="#FFFFFF" stroke="#18181B" stroke-width="2"/>
+  <text x="417" y="225" font-family="monospace" font-size="12" fill="#18181B" text-anchor="middle">google/gemini-3-pro</text>
+
+  <rect x="316" y="246" width="202" height="32" rx="6" fill="#FFFFFF" stroke="#18181B" stroke-width="2"/>
+  <text x="417" y="267" font-family="monospace" font-size="12" fill="#18181B" text-anchor="middle">anthropic/claude-4.5</text>
+
+  <rect x="316" y="288" width="202" height="32" rx="6" fill="#FFFFFF" stroke="#18181B" stroke-width="2"/>
+  <text x="417" y="309" font-family="monospace" font-size="12" fill="#18181B" text-anchor="middle">x-ai/grok-4</text>
+
+  <!-- Arrow 2 -->
+  <line x1="546" y1="215" x2="600" y2="215" stroke="#18181B" stroke-width="3"/>
+  <polygon points="600,208 614,215 600,222" fill="#18181B"/>
+
+  <!-- Stage 2 -->
+  <rect x="622" y="96" width="256" height="250" rx="12" fill="#18181B"/>
+  <rect x="616" y="90" width="256" height="250" rx="12" fill="#DBEAFE" stroke="#18181B" stroke-width="2.5"/>
+  <text x="744" y="122" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="800" fill="#18181B" text-anchor="middle">Stage 2: Blind Review</text>
+  <text x="744" y="144" font-family="monospace" font-size="11.5" fill="#3F3F46" text-anchor="middle">stage2_collect_rankings()</text>
+
+  <rect x="638" y="164" width="212" height="62" rx="8" fill="#FFFFFF" stroke="#18181B" stroke-width="2"/>
+  <text x="744" y="188" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#18181B" text-anchor="middle">Anonymize Labels</text>
+  <text x="744" y="210" font-family="monospace" font-size="12" fill="#3F3F46" text-anchor="middle">Response A, B, C, D</text>
+
+  <rect x="638" y="242" width="212" height="76" rx="8" fill="#FFFFFF" stroke="#18181B" stroke-width="2"/>
+  <text x="744" y="268" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#18181B" text-anchor="middle">Parse &amp; Aggregate</text>
+  <text x="744" y="290" font-family="monospace" font-size="11.5" fill="#3F3F46" text-anchor="middle">FINAL RANKING: 1..N</text>
+  <text x="744" y="308" font-family="monospace" font-size="11.5" fill="#3F3F46" text-anchor="middle">label_to_model map</text>
+
+  <!-- Arrow 3 -->
+  <line x1="878" y1="215" x2="932" y2="215" stroke="#18181B" stroke-width="3"/>
+  <polygon points="932,208 946,215 932,222" fill="#18181B"/>
+
+  <!-- Stage 3 -->
+  <rect x="954" y="96" width="206" height="250" rx="12" fill="#18181B"/>
+  <rect x="948" y="90" width="206" height="250" rx="12" fill="#DCFCE7" stroke="#18181B" stroke-width="2.5"/>
+  <text x="1051" y="122" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="800" fill="#18181B" text-anchor="middle">Stage 3: Synthesis</text>
+  <text x="1051" y="144" font-family="monospace" font-size="11.5" fill="#3F3F46" text-anchor="middle">CHAIRMAN_MODEL</text>
+
+  <rect x="968" y="168" width="166" height="78" rx="8" fill="#FFFFFF" stroke="#18181B" stroke-width="2"/>
+  <text x="1051" y="196" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#18181B" text-anchor="middle">Inputs</text>
+  <text x="1051" y="216" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#3F3F46" text-anchor="middle">Stage 1 + Stage 2</text>
+  <text x="1051" y="234" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#3F3F46" text-anchor="middle">Peer Rankings</text>
+
+  <rect x="968" y="262" width="166" height="54" rx="8" fill="#18181B"/>
+  <text x="1051" y="294" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#FBF7EE" text-anchor="middle">Final Answer</text>
+
+  <!-- Bottom SSE & Title Bar -->
+  <rect x="48" y="388" width="1106" height="100" rx="10" fill="#FFFFFF" stroke="#18181B" stroke-width="2.5"/>
+  <text x="72" y="420" font-family="Inter, Segoe UI, sans-serif" font-size="15" font-weight="800" fill="#18181B">Real-Time SSE Event Stream &amp; Parallel Title Generation</text>
+  <text x="72" y="448" font-family="monospace" font-size="12.5" fill="#18181B">stage1_start -&gt; stage1_complete -&gt; stage2_start -&gt; stage2_complete -&gt; stage3_start -&gt; stage3_complete -&gt; title_complete -&gt; complete</text>
+  <text x="72" y="472" font-family="Inter, Segoe UI, sans-serif" font-size="12.5" fill="#52525B">First-turn title generation runs concurrently via google/gemini-2.5-flash (30s timeout) while Stage 1-3 execute.</text>
+</svg>
